@@ -23,4 +23,5 @@ dist/
 .idea/
 .DS_Store
 
-.explain.md
+# Private notes, kept only on this computer
+/explain.md
