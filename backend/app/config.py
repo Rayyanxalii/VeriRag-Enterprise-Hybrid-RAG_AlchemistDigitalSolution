@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     # --- Retrieval ---
     bm25_candidates: int = 20
     dense_candidates: int = 20
-    rerank_candidates: int = 10
+    rerank_candidates: int = 15
     top_k: int = 5
     # Relevance gate: abstain without calling the LLM if the best passage is below BOTH values.
     # min_relevance is the reranker score (0 to 1), min_similarity the cosine similarity of the vectors.

@@ -1,12 +1,12 @@
 # VeriRag benchmark
 
-Run on 2026-12-16 12:29 UTC with 27 questions (7 of them unanswerable).
+Run on 2026-12-16 12:49 UTC with 27 questions (7 of them unanswerable).
 
 Retrieval only. No language model was used, so answers were not evaluated.
 
 | Metric | Result | Meaning |
 |---|---|---|
-| Context Recall | 96.3% | Expected text snippets that were found by retrieval |
+| Context Recall | 100.0% | Expected text snippets that were found by retrieval |
 | Answer Faithfulness | not measured | Claims that the retrieved passages prove, according to the judge |
 | Citation Accuracy | not measured | Citations that point to a passage which proves the claim |
 | Abstention Accuracy | not measured | Questions correctly answered or correctly refused |
@@ -33,7 +33,7 @@ Retrieval only. No language model was used, so answers were not evaluated.
 | Q15 | What is the maximum hotel rate per night in Lahore? | - | 1/1 | - | - | - |
 | Q16 | I lost a receipt. What do I have to do? | - | 1/1 | - | - | - |
 | Q17 | can i bring my own laptop | - | 1/1 | - | - | - |
-| Q18 | do i need a doctor's note | - | 0/1 | - | - | - |
+| Q18 | do i need a doctor's note | - | 1/1 | - | - | - |
 | Q19 | who signs off a 5000 dollar order | - | 1/1 | - | - | - |
 | Q20 | FIN-12 | - | 1/1 | - | - | - |
 | T01 | What is the capital of Australia? | - | - | - | - | - |

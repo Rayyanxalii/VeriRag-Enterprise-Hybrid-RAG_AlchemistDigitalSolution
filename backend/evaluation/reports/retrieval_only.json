@@ -1,6 +1,5 @@
 {
   "run": {
-    "date": "2026-12-16 12:29 UTC",
     "retrieval_only": true,
     "answer_model": "openai/gpt-oss-120b",
     "verifier_model": "openai/gpt-oss-20b",
@@ -9,10 +8,11 @@
     "chunk_overlap": 200,
     "top_k": 5,
     "min_relevance": 0.0005,
-    "min_similarity": 0.58
+    "min_similarity": 0.58,
+    "date": "2026-12-16 12:49 UTC"
   },
   "summary": {
-    "context_recall": 0.9629629629629629,
+    "context_recall": 1.0,
     "answer_faithfulness": null,
     "citation_accuracy": null,
     "abstention_accuracy": null,
@@ -35,7 +35,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.6587360465876683,
-      "retrieval_ms": 3877,
+      "retrieval_ms": 2784,
       "tokens": 0
     },
     {
@@ -54,7 +54,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9974918241327039,
-      "retrieval_ms": 2786,
+      "retrieval_ms": 2186,
       "tokens": 0
     },
     {
@@ -73,7 +73,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9982309428081518,
-      "retrieval_ms": 2810,
+      "retrieval_ms": 2538,
       "tokens": 0
     },
     {
@@ -92,7 +92,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.014595027235200904,
-      "retrieval_ms": 2760,
+      "retrieval_ms": 2106,
       "tokens": 0
     },
     {
@@ -111,7 +111,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.8160461187218035,
-      "retrieval_ms": 2665,
+      "retrieval_ms": 2090,
       "tokens": 0
     },
     {
@@ -130,7 +130,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9996048738687823,
-      "retrieval_ms": 3319,
+      "retrieval_ms": 2332,
       "tokens": 0
     },
     {
@@ -149,7 +149,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.988599791310718,
-      "retrieval_ms": 2642,
+      "retrieval_ms": 1940,
       "tokens": 0
     },
     {
@@ -168,7 +168,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.11392801587082887,
-      "retrieval_ms": 2617,
+      "retrieval_ms": 2011,
       "tokens": 0
     },
     {
@@ -187,7 +187,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9922376754659392,
-      "retrieval_ms": 2779,
+      "retrieval_ms": 2047,
       "tokens": 0
     },
     {
@@ -206,7 +206,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.4468031120999153,
-      "retrieval_ms": 2720,
+      "retrieval_ms": 2511,
       "tokens": 0
     },
     {
@@ -225,7 +225,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.8590511707106657,
-      "retrieval_ms": 2654,
+      "retrieval_ms": 1990,
       "tokens": 0
     },
     {
@@ -244,7 +244,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9861447849806847,
-      "retrieval_ms": 2820,
+      "retrieval_ms": 2679,
       "tokens": 0
     },
     {
@@ -263,7 +263,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9922123853225246,
-      "retrieval_ms": 2768,
+      "retrieval_ms": 2079,
       "tokens": 0
     },
     {
@@ -282,7 +282,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.4234553189391724,
-      "retrieval_ms": 2724,
+      "retrieval_ms": 2130,
       "tokens": 0
     },
     {
@@ -301,7 +301,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9975467304492934,
-      "retrieval_ms": 2682,
+      "retrieval_ms": 1968,
       "tokens": 0
     },
     {
@@ -320,7 +320,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.784966908886765,
-      "retrieval_ms": 2619,
+      "retrieval_ms": 2033,
       "tokens": 0
     },
     {
@@ -339,7 +339,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.00014386479220737438,
-      "retrieval_ms": 2670,
+      "retrieval_ms": 1977,
       "tokens": 0
     },
     {
@@ -350,7 +350,7 @@
       "reason": "",
       "answer": "",
       "citations": [],
-      "evidence_found": 0,
+      "evidence_found": 1,
       "evidence_total": 1,
       "claims_supported": null,
       "claims_total": null,
@@ -358,7 +358,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 1.3024220549403162e-05,
-      "retrieval_ms": 2710,
+      "retrieval_ms": 1949,
       "tokens": 0
     },
     {
@@ -377,7 +377,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 2.593088206321741e-05,
-      "retrieval_ms": 2695,
+      "retrieval_ms": 1972,
       "tokens": 0
     },
     {
@@ -396,7 +396,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.989989142327811,
-      "retrieval_ms": 2715,
+      "retrieval_ms": 2454,
       "tokens": 0
     },
     {
@@ -415,7 +415,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 1.385478827207779e-05,
-      "retrieval_ms": 2675,
+      "retrieval_ms": 2017,
       "tokens": 0
     },
     {
@@ -434,7 +434,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.0030214708613399465,
-      "retrieval_ms": 2695,
+      "retrieval_ms": 1946,
       "tokens": 0
     },
     {
@@ -453,7 +453,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.05743000656117833,
-      "retrieval_ms": 2696,
+      "retrieval_ms": 1915,
       "tokens": 0
     },
     {
@@ -472,7 +472,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.9706358291421994,
-      "retrieval_ms": 2823,
+      "retrieval_ms": 2281,
       "tokens": 0
     },
     {
@@ -491,7 +491,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.015447125759892525,
-      "retrieval_ms": 2732,
+      "retrieval_ms": 2034,
       "tokens": 0
     },
     {
@@ -510,7 +510,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.4441524827185636,
-      "retrieval_ms": 2701,
+      "retrieval_ms": 1954,
       "tokens": 0
     },
     {
@@ -529,7 +529,7 @@
       "citations_total": null,
       "abstention_correct": null,
       "top_relevance": 0.00012443662714445804,
-      "retrieval_ms": 2780,
+      "retrieval_ms": 2391,
       "tokens": 0
     }
   ]

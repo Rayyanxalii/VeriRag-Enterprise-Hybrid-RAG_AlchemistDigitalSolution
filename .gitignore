@@ -11,6 +11,9 @@ __pycache__/
 # Downloaded models (scripts/download_models.py fetches them)
 backend/.models/
 
+# Unfinished benchmark runs
+backend/evaluation/reports/.progress.json
+
 # Node
 node_modules/
 dist/

@@ -4,6 +4,8 @@
     python evaluate_rag.py --retrieval-only   only Context Recall, free and without any LLM
 
 The sample documents are indexed first if needed. Results are written to evaluation/reports.
+An interrupted run continues where it stopped. After changing prompts, code or test questions, delete
+evaluation/reports/.progress.json first.
 On Groq's free plan a full run takes several minutes, because the script waits for rate limits.
 """
 
@@ -22,6 +24,8 @@ from evaluation.metrics import QuestionScore, count_evidence_found, score_claims
 from evaluation.report import format_percent, write_report
 from scripts.seed_samples import SAMPLE_DEPARTMENTS, seed_samples
 
+# Finished questions of an interrupted run. Repeating them would waste the small daily Groq quota.
+PROGRESS_FILE = Path(__file__).parent / "evaluation" / "reports" / ".progress.json"
 TEST_SET = Path(__file__).parent / "evaluation" / "test_set.json"
 RATE_LIMIT_WAIT_SECONDS = 240
 
@@ -54,6 +58,21 @@ def evaluate_question(container: Container, case: dict, retrieval_only: bool) ->
     return score
 
 
+def load_progress(run_info: dict) -> dict[str, QuestionScore]:
+    """Reuse earlier results only if they were made with exactly the same settings."""
+    if not PROGRESS_FILE.exists():
+        return {}
+    progress = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
+    if progress["run"] != run_info:
+        return {}
+    return {score["id"]: QuestionScore(**score) for score in progress["questions"]}
+
+
+def save_progress(run_info: dict, scores: list[QuestionScore]) -> None:
+    data = {"run": run_info, "questions": [score.to_dict() for score in scores]}
+    PROGRESS_FILE.write_text(json.dumps(data), encoding="utf-8")
+
+
 def run(container: Container, retrieval_only: bool) -> None:
     print("Preparing sample documents:")
     seed_samples(container)
@@ -62,14 +81,8 @@ def run(container: Container, retrieval_only: bool) -> None:
         print(f"Warning: {len(extra)} other document(s) in the library may influence the results.")
 
     cases = json.loads(TEST_SET.read_text(encoding="utf-8"))
-    scores = []
-    for number, case in enumerate(cases, start=1):
-        print(f"[{number}/{len(cases)}] {case['id']} {case['question']}", flush=True)
-        scores.append(evaluate_question(container, case, retrieval_only))
-
     settings = container.settings
     run_info = {
-        "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "retrieval_only": retrieval_only,
         "answer_model": settings.answer_model,
         "verifier_model": settings.verifier_model,
@@ -80,6 +93,17 @@ def run(container: Container, retrieval_only: bool) -> None:
         "min_relevance": settings.min_relevance,
         "min_similarity": settings.min_similarity,
     }
+    finished = {} if retrieval_only else load_progress(run_info)
+    scores = []
+    for number, case in enumerate(cases, start=1):
+        print(f"[{number}/{len(cases)}] {case['id']} {case['question']}", flush=True)
+        score = finished.get(case["id"]) or evaluate_question(container, case, retrieval_only)
+        scores.append(score)
+        if not retrieval_only:
+            save_progress(run_info, scores)
+    PROGRESS_FILE.unlink(missing_ok=True)
+
+    run_info["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     summary = summarise(scores)
     json_path, markdown_path = write_report(scores, summary, run_info)
     print("\nResults:")

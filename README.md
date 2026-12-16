@@ -46,7 +46,7 @@ flowchart TB
 
 **Reciprocal Rank Fusion (RRF).** The two searches produce scores on different scales that cannot be added. RRF uses only the positions: each search adds `1 / (60 + rank)` to a passage. Passages that both searches rank well come out on top.
 
-**Reranking.** A cross-encoder reads the question together with each of the 10 best passages and scores how well they fit. The best 5 go to the language model.
+**Reranking.** A cross-encoder reads the question together with each of the 15 best passages and scores how well they fit. The best 5 go to the language model.
 
 Every search can be limited to one department or one document.
 
@@ -71,18 +71,30 @@ These checks make unsupported statements unlikely, not impossible.
 
 | Metric | Result | Meaning |
 |---|---|---|
-| Context Recall | 96.3% | Expected text snippets that were found by retrieval |
-| Answer Faithfulness | _pending_ | Claims that the retrieved passages prove, according to the judge |
-| Citation Accuracy | _pending_ | Citations that point to a passage which proves the claim |
-| Abstention Accuracy | _pending_ | Questions correctly answered or correctly refused |
+| Context Recall | 100.0% | Expected text snippets that were found by retrieval |
+| Answer Faithfulness | 100.0% | Claims that the retrieved passages prove, according to the judge |
+| Citation Accuracy | 100.0% | Citations that point to a passage which proves the claim |
+| Abstention Accuracy | 100.0% | Questions correctly answered or correctly refused |
 
-Context Recall comes from a [retrieval-only run](backend/evaluation/reports/retrieval_only.md). Its one miss is "do i need a doctor's note", where retrieval finds the section about reporting sickness but not the leave table.
+See the [full report](backend/evaluation/reports/benchmark.md) for every question. All 7 trap questions were refused.
 
-Two things to know when reading the numbers: the judge is a different model from the two that write and verify answers, and the relevance limits were chosen with the help of these same questions. Expect lower results on unfamiliar documents.
+An earlier run also scored 100% for faithfulness, although one answer was wrong: the app said that no doctor's note was mentioned, because the search had missed the table that requires one. Both the search and the prompts were corrected afterwards. The metrics check answers against the passages that were found, so they cannot notice what was not found.
+
+Two things to know when reading the numbers: the judge is a different model from the two that write and verify answers, and the relevance limits were chosen with the help of these same questions. The test set is also small. Expect lower results on unfamiliar documents.
 
 ## Screenshots
 
-_Added after the first run with the real language model._
+**Cited answer with the evidence drawer**
+
+![A cited answer next to the source passage](screenshots/cited-answer.png)
+
+**Refusal when the documents do not contain the answer, and a blocked injection attempt**
+
+![Refused and blocked questions](screenshots/refusal.png)
+
+**Document library**
+
+![Documents page](screenshots/documents.png)
 
 ## Run it locally
 
@@ -150,6 +162,7 @@ backend/
 frontend/
   src/             api, hooks, features (ask, documents, activity), components, styles
 sample_docs/       five fictional company policies in four formats
+screenshots/       images for this README
 render.yaml        deployment
 explain.md         design decisions and code guide
 ```

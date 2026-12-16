@@ -80,6 +80,8 @@ class LLMClient:
                 logger.error("Groq error %s: %s", error.status_code, error)
                 raise LLMError("The AI provider returned an error. Please try again later.") from error
             attempt += 1
+            # With temperature 0 the model would repeat the same invalid output.
+            request["temperature"] = 0.3
 
 
 def _build_request(

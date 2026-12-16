@@ -80,8 +80,8 @@ If anything fails, the document is marked "Failed" with a reason.
 The steps are in `backend/app/answering/service.py`. This is the most important file of the project.
 
 1. **Injection check.** Manipulative questions are blocked immediately.
-2. **Hybrid search.** BM25 and vector search each return up to 20 chunks. RRF merges them, and the best 10 continue.
-3. **Rerank.** The cross-encoder scores these 10. The best 5 become the evidence.
+2. **Hybrid search.** BM25 and vector search each return up to 20 chunks. RRF merges them, and the best 15 continue.
+3. **Rerank.** The cross-encoder scores these 15. The best 5 become the evidence.
 4. **Relevance gate.** If the evidence is weak by *both* the reranker score and the vector similarity, the system refuses without calling the language model. This is fast and costs nothing.
 5. **Draft.** The model receives the passages as `<source id="S1">` and must return JSON: a list of claims, each with source ids. It can also say that the question is not answerable.
 6. **Verify.** See `guardrails/verification.py`. A claim is removed if:
@@ -161,6 +161,8 @@ The yellow highlight has one meaning everywhere: "this is proof".
 **12. Rate limits.** The website waits up to 8 seconds for Groq and then shows how long to wait. The benchmark waits up to 240 seconds, because nobody is watching it.
 
 **13. Optional admin password.** The task does not ask for a login. But on a public website, anyone could delete the documents. If `ADMIN_PASSWORD` is set, upload and delete need it. If it is empty, nothing changes.
+
+**13a. Missing information is not a "no".** In the first benchmark, the app answered "do i need a doctor's note" with "not mentioned as a requirement". The policy does require one, but that table was not among the retrieved passages. All metrics still showed 100%, because the passages really did not mention it. Now 15 instead of 10 passages are reranked, and both prompts forbid conclusions from missing text. Lesson: read the answers, not only the scores.
 
 **14. A separate judge for the benchmark.** If the verifier graded the answers it has already approved, the result would always look perfect. The judge is a different model and does not see which sources were cited.
 
