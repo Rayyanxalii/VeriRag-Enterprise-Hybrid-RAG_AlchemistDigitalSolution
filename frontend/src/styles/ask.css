@@ -1,0 +1,297 @@
+.ask {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ask.with-drawer {
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+}
+
+.conversation {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+.messages > * {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.empty-state {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  padding-top: 12vh;
+}
+
+.empty-state h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.empty-state p {
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+.exchange + .exchange {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.exchange article {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.question {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pending {
+  color: var(--ink-soft);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.answer {
+  display: grid;
+  gap: 0.7rem;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.citation {
+  display: inline;
+  padding: 0.05rem 0.3rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--proof-soft);
+  box-shadow: inset 0 -2px 0 var(--proof);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.citation:hover {
+  background: var(--proof);
+}
+
+.answer-note {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.notice > * + * {
+  margin-top: 0.4rem;
+}
+
+.answer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.composer {
+  padding: 0.9rem 1.5rem 1.1rem;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.composer > * {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.scope label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.scope select {
+  min-width: 0;
+  max-width: 16rem;
+  padding: 0.25rem 0.4rem;
+  color: var(--ink);
+}
+
+.composer-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.composer-row textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+}
+
+/* Evidence drawer */
+
+.drawer {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h2 {
+  font-size: 1.1rem;
+}
+
+.timings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timings dt {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.timings dd {
+  font-weight: 650;
+}
+
+.passages {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.passage {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  scroll-margin: 1rem;
+}
+
+.passage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.cited-tag {
+  padding: 0 0.4rem;
+  border-radius: 3px;
+  background: var(--proof);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.relevance {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.relevance meter {
+  flex: 1;
+  height: 0.5rem;
+  appearance: none;
+  border: 0;
+  background: #e3e8ec;
+}
+
+.relevance meter::-webkit-meter-bar {
+  height: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: #e3e8ec;
+}
+
+.relevance meter::-webkit-meter-optimum-value {
+  background: var(--ink);
+}
+
+.relevance meter::-moz-meter-bar {
+  background: var(--ink);
+}
+
+.passage-text {
+  padding: 0.7rem 0.8rem;
+  background: var(--desk);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.passage.selected .passage-text {
+  background: var(--proof-soft);
+  box-shadow: 0 0 0 2px var(--proof);
+}
+
+@media (max-width: 900px) {
+  .ask.with-drawer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .messages {
+    padding: 1.25rem 1rem;
+  }
+
+  .composer {
+    padding: 0.7rem 1rem 0.9rem;
+  }
+
+  .scope select {
+    max-width: 9rem;
+  }
+}

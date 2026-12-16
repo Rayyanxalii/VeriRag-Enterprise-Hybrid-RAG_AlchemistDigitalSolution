@@ -1,0 +1,34 @@
+# Render Blueprint: creates the backend and the frontend together.
+# Values marked "sync: false" are secrets or addresses that you enter in the Render dashboard.
+services:
+  - type: web
+    name: verirag-api
+    runtime: python
+    plan: free
+    region: frankfurt # Close to the Supabase database in Ireland. Every question needs several queries.
+    rootDir: backend
+    # The models are downloaded during the build, so the server does not need to do it at every start.
+    buildCommand: pip install -r requirements.txt && python -m scripts.download_models
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS # Address of verirag-web
+        sync: false
+
+  - type: web
+    name: verirag-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL # Address of verirag-api. Changing it requires a new build.
+        sync: false

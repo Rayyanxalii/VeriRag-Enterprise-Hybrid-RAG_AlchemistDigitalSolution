@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Downloaded models (scripts/download_models.py fetches them)
+backend/.models/
+
+# Node
+node_modules/
+dist/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store

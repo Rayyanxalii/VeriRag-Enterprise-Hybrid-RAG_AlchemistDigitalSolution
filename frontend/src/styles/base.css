@@ -1,0 +1,324 @@
+/* Yellow is reserved for one meaning: "this is proof". It marks citations and cited passages. */
+:root {
+  --ink: #1c2733;
+  --ink-soft: #566270;
+  --paper: #ffffff;
+  --desk: #f1f4f6;
+  --line: #d5dce2;
+  --proof: #ffe04a;
+  --proof-soft: #fff7cc;
+  --good: #17694a;
+  --warn: #8a5300;
+  --bad: #a8261c;
+  --bad-soft: #fdefed;
+  --radius: 6px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1rem/1.55 "Public Sans Variable", system-ui, sans-serif;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #2f6fde;
+  outline-offset: 2px;
+}
+
+mark {
+  background: linear-gradient(transparent 12%, var(--proof) 12% 92%, transparent 92%);
+  color: inherit;
+  padding: 0 0.12em;
+}
+
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: stretch;
+  gap: 2rem;
+  padding: 0 1.5rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.brand {
+  align-self: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-item {
+  padding: 0.9rem 0.75rem;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--ink-soft);
+}
+
+.nav-item:hover {
+  color: var(--ink);
+}
+
+.nav-item[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+  border-bottom-color: var(--ink);
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--bad-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.button {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.button:hover:not(:disabled) {
+  background: #31414f;
+}
+
+.button:disabled {
+  background: #cfd6dc;
+  border-color: #cfd6dc;
+  color: #56616c;
+}
+
+.button-quiet {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 0.9rem;
+}
+
+.button-quiet:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field .small {
+  font-weight: 400;
+}
+
+select,
+textarea,
+input[type="password"] {
+  border: 1px solid #a9b4be;
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 0.45rem 0.6rem;
+}
+
+.notice {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.notice-error,
+.notice-blocked {
+  border-color: #e3aaa5;
+  background: var(--bad-soft);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.error-text {
+  color: var(--bad);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.status {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.status-ready,
+.status-answered {
+  color: var(--good);
+}
+
+.status-processing,
+.status-abstained {
+  color: var(--warn);
+}
+
+.status-failed,
+.status-blocked,
+.status-error {
+  color: var(--bad);
+}
+
+.table-scroll {
+  position: relative; /* Keeps the visually hidden header inside the scroll area. */
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  text-align: left;
+  padding: 0.8rem 1rem 0.2rem;
+  font-weight: 650;
+}
+
+th,
+td {
+  padding: 0.65rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+thead th {
+  border-top: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+th.number,
+td.number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  .nav-item {
+    padding: 0.8rem 0.5rem;
+  }
+
+  .page {
+    padding: 1.25rem 1rem 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+  }
+}
