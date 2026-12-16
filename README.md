@@ -2,8 +2,7 @@
 
 VeriRag answers questions about company documents and proves every statement with a link to the passage it comes from. If the documents do not contain the answer, it says so instead of guessing.
 
-- **Live app:** _added after deployment_
-- **How the code works and why:** [explain.md](explain.md)
+- **Live app:** https://verirag-alchemist-web.onrender.com (the first visit can take about a minute, because the free server sleeps)
 
 ## What it does
 
@@ -164,5 +163,4 @@ frontend/
 sample_docs/       five fictional company policies in four formats
 screenshots/       images for this README
 render.yaml        deployment
-explain.md         design decisions and code guide
 ```
